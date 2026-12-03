@@ -4,17 +4,15 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Screenshot;
-import net.rebel459.unified.platform.client.UnifiedClientEvents;
-import net.rebel459.unified.platform.client.UnifiedClientRegistries;
-import net.rebel459.unified.util.EventType;
+import net.rebel459.unified.api.client.core.UnifiedClientEvents;
+import net.rebel459.unified.api.client.core.UnifiedClientHelpers;
+import net.rebel459.unified.api.event.EventTiming;
 import org.lwjgl.glfw.GLFW;
-
-import java.util.function.Supplier;
 
 public class LegaciesClient implements ClientModInitializer {
 
-    public static final Supplier<KeyMapping> SCREENSHOT_KEY = UnifiedClientRegistries.KeyMappings.create(Legacies.MOD_ID).registerKeybind(
-            "screenshot",
+    public static final KeyMapping SCREENSHOT_KEY = new KeyMapping(
+            "key.legacies.screenshot",
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_F2,
             KeyMapping.Category.MISC
@@ -22,8 +20,9 @@ public class LegaciesClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        UnifiedClientEvents.Instance.onTick(EventType.POST, client -> {
-            while (SCREENSHOT_KEY.get().consumeClick()) {
+        UnifiedClientHelpers.KEY_MAPPINGS.register(SCREENSHOT_KEY);
+        UnifiedClientEvents.Instance.onTick(EventTiming.POST, client -> {
+            while (SCREENSHOT_KEY.consumeClick()) {
                 Screenshot.grab(
                         client.gameDirectory,
                         client.getMainRenderTarget(),

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:totem_of_undying",
+    {
+      "id": "#legacies_and_legends:totems",
+      "required": false
+    }
+  ]
+}

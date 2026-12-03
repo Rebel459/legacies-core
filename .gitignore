@@ -35,6 +35,7 @@ bin/
 # fabric
 
 run/
+run-clean/
 
 # java
 

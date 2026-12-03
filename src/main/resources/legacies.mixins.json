@@ -1,13 +1,17 @@
 {
   "required": true,
   "package": "net.rebel459.legacies.mixin",
+  "plugin": "net.rebel459.legacies.mixin.LegaciesMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "entity.EntityMixin",
+    "entity.RaidMixin",
     "integration.bitsandbalance.BaseBlockRecoveryRecipeMixin",
     "integration.tca.TCAItemMixin",
     "integration.tca.TCAItemStackMixin",
     "item.FireworkRocketItemMixin",
     "level.GameRulesMixin",
+    "level.PrimaryLevelDataMixin",
     "server.ServerAdvancementManagerMixin",
     "worldgen.MultiNoiseBiomeSourceParameterListMixin"
   ],
@@ -18,6 +22,13 @@
     "client.DebugScreenEntryListMixin",
     "client.KeyboardHandlerMixin",
     "client.ProfilerPieChartMixin",
+    "client.CreateWorldScreenGameTabMixin",
+    "client.CreateWorldScreenMixin",
+    "client.WorldCreationUiStateMixin",
     "integration.notes.EditNotesScreenMixin"
+  ],
+  "server": [
+    "server.DedicatedServerPropertiesMixin",
+    "server.MainMixin"
   ]
 }

@@ -1,3 +1,9 @@
 {
-  "key.legacies.screenshot": "Take Screenshot"
+  "key.legacies.screenshot": "Take Screenshot",
+  "createWorld.legacies.hardcore_tweaks": "Hardcore Tweaks",
+  "createWorld.legacies.hardcore_tweaks.info": "Disables totem drops from Raids",
+  "createWorld.legacies.ultra_hardcore": "Ultra-Hardcore",
+  "createWorld.legacies.ultra_hardcore.info": "Disables natural health regeneration",
+  "gamerule.legacies.renewable_totems": "Renewable totems",
+  "gamerule.legacies.renewable_totems.description": "Whether mobs spawned by raids can drop totems."
 }
